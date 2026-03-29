@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Database files
+server/expenses.db
+server/expenses.db.backup
+*.db
+*.db.backup
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Build output
+client/dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
