@@ -11,11 +11,14 @@ export default function TransactionForm({ onAdd }) {
   const [category, setCategory] = useState('餐饮');
   const [description, setDescription] = useState('');
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!amount) return;
-    onAdd({
+    if (!amount || isSubmitting) return;
+
+    setIsSubmitting(true);
+    await onAdd({
       type,
       amount: parseFloat(amount),
       category,
@@ -24,6 +27,7 @@ export default function TransactionForm({ onAdd }) {
     });
     setAmount('');
     setDescription('');
+    setIsSubmitting(false);
   };
 
   return (
@@ -40,7 +44,9 @@ export default function TransactionForm({ onAdd }) {
         <input type="date" value={date} onChange={e => setDate(e.target.value)} />
       </div>
       <input type="text" placeholder="备注（可选）" value={description} onChange={e => setDescription(e.target.value)} />
-      <button type="submit">添加</button>
+      <button type="submit" disabled={isSubmitting}>
+        {isSubmitting ? '添加中...' : '添加'}
+      </button>
     </form>
   );
 }

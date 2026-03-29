@@ -95,7 +95,32 @@ export default function App() {
     setUser(null);
   };
 
-  if (loading) return <div>加载中...</div>;
+  if (loading) return (
+    <div style={{
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      height: '100vh',
+      fontSize: '18px',
+      color: 'white'
+    }}>
+      <div style={{
+        textAlign: 'center',
+        animation: 'fadeIn 0.5s ease'
+      }}>
+        <div style={{
+          width: '50px',
+          height: '50px',
+          border: '4px solid rgba(255,255,255,0.3)',
+          borderTop: '4px solid white',
+          borderRadius: '50%',
+          animation: 'spin 1s linear infinite',
+          margin: '0 auto 20px'
+        }}></div>
+        加载中...
+      </div>
+    </div>
+  );
   if (!isAuthenticated) return <Auth onLogin={handleLogin} />;
 
   const monthExpense = transactions
